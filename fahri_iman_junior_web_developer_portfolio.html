@@ -1,0 +1,1195 @@
+<!DOCTYPE html>
+<html lang="id" class="scroll-smooth">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Fahri Iman | Junior Web Developer Portfolio</title>
+    <!-- Google Fonts: Inter & Poppins -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=Poppins:wght@500;600;700;800&display=swap" rel="stylesheet">
+    <!-- Tailwind CSS -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <!-- Font Awesome Icons -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    colors: {
+                        navy: '#0B1120',
+                        card: '#151D2E',
+                        cardHover: '#1C263B',
+                        primary: '#3B82F6',
+                        accent: '#06B6D4',
+                        textMain: '#FFFFFF',
+                        textMuted: '#A1A1AA',
+                    },
+                    fontFamily: {
+                        sans: ['Inter', 'sans-serif'],
+                        heading: ['Poppins', 'sans-serif'],
+                    }
+                }
+            }
+        }
+    </script>
+    <style>
+        /* Custom Utilities & Futuristic Glows */
+        body {
+            background-color: #0B1120;
+            color: #FFFFFF;
+            overflow-x: hidden;
+        }
+
+        .glass-nav {
+            background: rgba(11, 17, 32, 0.85);
+            backdrop-filter: blur(12px);
+            -webkit-backdrop-filter: blur(12px);
+            border-bottom: 1px solid rgba(59, 130, 246, 0.15);
+        }
+
+        .glow-primary {
+            box-shadow: 0 0 25px rgba(59, 130, 246, 0.35);
+        }
+
+        .glow-accent {
+            box-shadow: 0 0 30px rgba(6, 182, 212, 0.25);
+        }
+
+        .text-gradient {
+            background: linear-gradient(135deg, #3B82F6 0%, #06B6D4 100%);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+        }
+
+        .bg-gradient-brand {
+            background: linear-gradient(135deg, #3B82F6 0%, #06B6D4 100%);
+        }
+
+        /* Subtle Grid Background */
+        .bg-grid-pattern {
+            background-image: 
+                linear-gradient(to right, rgba(59, 130, 246, 0.05) 1px, transparent 1px),
+                linear-gradient(to bottom, rgba(59, 130, 246, 0.05) 1px, transparent 1px);
+            background-size: 40px 40px;
+        }
+
+        /* Typing Cursor Blink */
+        .typing-cursor {
+            display: inline-block;
+            width: 3px;
+            background-color: #06B6D4;
+            margin-left: 4px;
+            animation: blink 0.8s infinite;
+        }
+
+        @keyframes blink {
+            0%, 49% { opacity: 1; }
+            50%, 100% { opacity: 0; }
+        }
+
+        /* Scroll Reveal Animation */
+        .reveal {
+            opacity: 0;
+            transform: translateY(24px);
+            transition: all 0.7s cubic-bezier(0.22, 1, 0.36, 1);
+        }
+
+        .reveal.active {
+            opacity: 1;
+            transform: translateY(0);
+        }
+
+        /* Profile Ring Pulse */
+        @keyframes pulseRing {
+            0%, 100% { transform: scale(1); opacity: 0.6; }
+            50% { transform: scale(1.04); opacity: 0.9; }
+        }
+        .animate-ring {
+            animation: pulseRing 4s ease-in-out infinite;
+        }
+    </style>
+</head>
+<body class="font-sans antialiased selection:bg-primary selection:text-white">
+
+    <!-- ==================== 1. STICKY NAVBAR ==================== -->
+    <header id="navbar" class="fixed top-0 left-0 right-0 z-50 glass-nav transition-all duration-300">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="flex items-center justify-between h-20">
+                <!-- Personal Logo -->
+                <a href="#home" class="flex items-center gap-2.5 group">
+                    <div class="w-10 h-10 rounded-xl bg-gradient-brand flex items-center justify-center text-white font-heading font-bold text-lg shadow-lg group-hover:scale-105 transition-transform">
+                        <i class="fa-solid fa-code"></i>
+                    </div>
+                    <span class="font-heading font-bold text-xl tracking-tight text-white">
+                        Fahri<span class="text-accent">.dev</span>
+                    </span>
+                </a>
+
+                <!-- Desktop Navigation Links -->
+                <nav class="hidden md:flex items-center space-x-1 lg:space-x-2">
+                    <a href="#home" class="nav-link px-3.5 py-2 rounded-lg text-sm font-medium text-white bg-primary/10 border border-primary/20 transition-all hover:text-accent">Home</a>
+                    <a href="#about" class="nav-link px-3.5 py-2 rounded-lg text-sm font-medium text-textMuted hover:text-white hover:bg-card transition-all">About</a>
+                    <a href="#skills" class="nav-link px-3.5 py-2 rounded-lg text-sm font-medium text-textMuted hover:text-white hover:bg-card transition-all">Skills</a>
+                    <a href="#projects" class="nav-link px-3.5 py-2 rounded-lg text-sm font-medium text-textMuted hover:text-white hover:bg-card transition-all">Projects</a>
+                    <a href="#services" class="nav-link px-3.5 py-2 rounded-lg text-sm font-medium text-textMuted hover:text-white hover:bg-card transition-all">Services</a>
+                    <a href="#contact" class="nav-link px-3.5 py-2 rounded-lg text-sm font-medium text-textMuted hover:text-white hover:bg-card transition-all">Contact</a>
+                </nav>
+
+                <!-- Desktop Download CV Button -->
+                <div class="hidden md:flex items-center">
+                    <button onclick="openCVModal()" class="inline-flex items-center gap-2 px-5 py-2.5 rounded-xl bg-gradient-brand text-white font-medium text-sm shadow-lg hover:opacity-95 hover:scale-[1.02] active:scale-95 transition-all glow-primary">
+                        <i class="fa-solid fa-download"></i>
+                        <span>Download CV</span>
+                    </button>
+                </div>
+
+                <!-- Mobile Hamburger Button -->
+                <button id="mobile-menu-btn" aria-label="Toggle Menu" class="md:hidden p-2.5 rounded-xl bg-card border border-slate-800 text-textMuted hover:text-white focus:outline-none">
+                    <i id="menu-icon" class="fa-solid fa-bars text-xl"></i>
+                </button>
+            </div>
+        </div>
+
+        <!-- Mobile Dropdown Menu -->
+        <div id="mobile-menu" class="hidden md:hidden bg-card/95 backdrop-blur-xl border-b border-slate-800 px-4 pt-3 pb-6 space-y-2">
+            <a href="#home" class="mobile-nav-link block px-4 py-3 rounded-xl text-base font-medium text-white bg-primary/15">Home</a>
+            <a href="#about" class="mobile-nav-link block px-4 py-3 rounded-xl text-base font-medium text-textMuted hover:text-white hover:bg-navy/60">About</a>
+            <a href="#skills" class="mobile-nav-link block px-4 py-3 rounded-xl text-base font-medium text-textMuted hover:text-white hover:bg-navy/60">Skills</a>
+            <a href="#projects" class="mobile-nav-link block px-4 py-3 rounded-xl text-base font-medium text-textMuted hover:text-white hover:bg-navy/60">Projects</a>
+            <a href="#services" class="mobile-nav-link block px-4 py-3 rounded-xl text-base font-medium text-textMuted hover:text-white hover:bg-navy/60">Services</a>
+            <a href="#contact" class="mobile-nav-link block px-4 py-3 rounded-xl text-base font-medium text-textMuted hover:text-white hover:bg-navy/60">Contact</a>
+            <div class="pt-3">
+                <button onclick="openCVModal()" class="w-full flex items-center justify-center gap-2 px-5 py-3 rounded-xl bg-gradient-brand text-white font-semibold text-sm shadow-lg">
+                    <i class="fa-solid fa-download"></i>
+                    <span>Download CV</span>
+                </button>
+            </div>
+        </div>
+    </header>
+
+    <!-- ==================== 2. HERO SECTION ==================== -->
+    <section id="home" class="relative min-h-screen flex items-center pt-24 pb-16 bg-grid-pattern overflow-hidden">
+        <!-- Ambient Futuristic Background Orbs -->
+        <div class="absolute top-24 -left-24 w-72 h-72 bg-primary/20 rounded-full blur-[120px] pointer-events-none"></div>
+        <div class="absolute bottom-16 -right-24 w-80 h-80 bg-accent/20 rounded-full blur-[130px] pointer-events-none"></div>
+
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 w-full relative z-10">
+            <div class="grid grid-cols-1 lg:grid-cols-12 gap-12 items-center">
+                
+                <!-- Left Content -->
+                <div class="lg:col-span-7 text-center lg:text-left space-y-6">
+                    <div class="inline-flex items-center gap-2 px-4 py-1.5 rounded-full bg-card border border-primary/30 text-accent text-xs sm:text-sm font-medium">
+                        <span class="w-2 h-2 rounded-full bg-accent animate-ping"></span>
+                        <span>Available for Freelance & Junior Roles</span>
+                    </div>
+
+                    <div class="space-y-2">
+                        <p class="text-lg sm:text-xl font-medium text-textMuted">Hello, I'm</p>
+                        <h1 class="font-heading text-4xl sm:text-5xl lg:text-6xl font-extrabold tracking-tight text-white">
+                            Fahri <span class="text-gradient">Iman</span>
+                        </h1>
+                        <div class="h-10 sm:h-12 flex items-center justify-center lg:justify-start">
+                            <h2 class="font-heading text-xl sm:text-2xl lg:text-3xl font-semibold text-accent">
+                                <span id="typing-text">Junior Web Developer</span><span class="typing-cursor">&nbsp;</span>
+                            </h2>
+                        </div>
+                    </div>
+
+                    <p class="text-textMuted text-base sm:text-lg leading-relaxed max-w-2xl mx-auto lg:mx-0">
+                        I'm a passionate web developer who enjoys creating modern, responsive, and user-friendly websites. I love learning new technologies and turning creative ideas into functional digital experiences.
+                    </p>
+
+                    <!-- Action Buttons -->
+                    <div class="flex flex-col sm:flex-row items-center justify-center lg:justify-start gap-4 pt-2">
+                        <a href="#projects" class="w-full sm:w-auto inline-flex items-center justify-center gap-2.5 px-7 py-3.5 rounded-xl bg-gradient-brand text-white font-semibold text-sm sm:text-base shadow-lg hover:scale-[1.03] active:scale-95 transition-all glow-primary">
+                            <span>View My Projects</span>
+                            <i class="fa-solid fa-arrow-right"></i>
+                        </a>
+                        <a href="#contact" class="w-full sm:w-auto inline-flex items-center justify-center gap-2.5 px-7 py-3.5 rounded-xl bg-card hover:bg-cardHover border border-slate-700 hover:border-accent text-white font-semibold text-sm sm:text-base transition-all">
+                            <i class="fa-regular fa-paper-plane text-accent"></i>
+                            <span>Contact Me</span>
+                        </a>
+                    </div>
+
+                    <!-- Social Media Icons -->
+                    <div class="pt-4 flex items-center justify-center lg:justify-start gap-4">
+                        <span class="text-xs uppercase tracking-wider text-textMuted font-medium">Find me on:</span>
+                        <a href="https://github.com" target="_blank" rel="noopener noreferrer" aria-label="GitHub" class="w-11 h-11 rounded-xl bg-card border border-slate-800 hover:border-primary hover:bg-primary/10 text-textMuted hover:text-white flex items-center justify-center text-lg transition-all hover:-translate-y-1">
+                            <i class="fa-brands fa-github"></i>
+                        </a>
+                        <a href="https://instagram.com" target="_blank" rel="noopener noreferrer" aria-label="Instagram" class="w-11 h-11 rounded-xl bg-card border border-slate-800 hover:border-accent hover:bg-accent/10 text-textMuted hover:text-accent flex items-center justify-center text-lg transition-all hover:-translate-y-1">
+                            <i class="fa-brands fa-instagram"></i>
+                        </a>
+                        <a href="https://linkedin.com" target="_blank" rel="noopener noreferrer" aria-label="LinkedIn" class="w-11 h-11 rounded-xl bg-card border border-slate-800 hover:border-primary hover:bg-primary/10 text-textMuted hover:text-primary flex items-center justify-center text-lg transition-all hover:-translate-y-1">
+                            <i class="fa-brands fa-linkedin-in"></i>
+                        </a>
+                    </div>
+                </div>
+
+                <!-- Right Profile Image (Circular) -->
+                <div class="lg:col-span-5 flex justify-center">
+                    <div class="relative w-64 h-64 sm:w-80 sm:h-80 lg:w-96 lg:h-96 flex items-center justify-center">
+                        <!-- Animated Futuristic Outer Ring -->
+                        <div class="absolute inset-0 rounded-full bg-gradient-brand opacity-30 blur-xl animate-ring"></div>
+                        <div class="absolute inset-2 rounded-full border-2 border-dashed border-accent/40 animate-[spin_25s_linear_infinite]"></div>
+                        
+                        <!-- Circular Profile Container -->
+                        <div class="relative w-56 h-56 sm:w-72 sm:h-72 lg:w-80 lg:h-80 rounded-full p-1.5 bg-gradient-brand shadow-2xl overflow-hidden">
+                            <div class="w-full h-full rounded-full bg-card overflow-hidden flex items-center justify-center relative">
+                                <!-- Profile Photo -->
+                                <img src="foto.jpeg" alt="Fahri Iman - Junior Web Developer" class="w-full h-full object-cover object-[50%_20%]">
+                            </div>
+                        </div>
+
+                        <!-- Floating Tech Badges -->
+                        <div class="absolute -bottom-2 -left-2 sm:left-2 px-4 py-2 rounded-xl bg-card/95 border border-primary/40 shadow-xl flex items-center gap-2 backdrop-blur-md">
+                            <i class="fa-brands fa-vuejs text-emerald-400 text-lg"></i>
+                            <span class="text-xs font-semibold text-white">Vue.js & Tailwind</span>
+                        </div>
+                        <div class="absolute top-4 -right-2 sm:right-0 px-3.5 py-2 rounded-xl bg-card/95 border border-accent/40 shadow-xl flex items-center gap-2 backdrop-blur-md">
+                            <i class="fa-solid fa-laptop-code text-accent text-sm"></i>
+                            <span class="text-xs font-semibold text-white">Clean UI/UX</span>
+                        </div>
+                    </div>
+                </div>
+
+            </div>
+        </div>
+    </section>
+
+    <!-- ==================== 3. ABOUT ME SECTION ==================== -->
+    <section id="about" class="py-20 sm:py-28 relative border-t border-slate-800/70">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="text-center max-w-2xl mx-auto mb-16 reveal">
+                <span class="text-accent font-semibold text-sm tracking-widest uppercase">Get To Know Me</span>
+                <h2 class="font-heading text-3xl sm:text-4xl font-bold text-white mt-2">About <span class="text-gradient">Me</span></h2>
+                <div class="w-16 h-1 bg-gradient-brand mx-auto mt-4 rounded-full"></div>
+            </div>
+
+            <div class="grid grid-cols-1 lg:grid-cols-12 gap-12 items-center">
+                <!-- Left Profile Card -->
+                <div class="lg:col-span-5 reveal">
+                    <div class="relative rounded-2xl bg-card border border-slate-800 p-6 sm:p-8 shadow-2xl glow-accent">
+                        <div class="aspect-square rounded-xl overflow-hidden bg-navy border border-slate-700/70 mb-6 flex items-center justify-center relative">
+                            <!-- Stylized Developer Workspace Illustration -->
+                            <svg viewBox="0 0 400 400" class="w-full h-full" xmlns="http://www.w3.org/2000/svg">
+                                <rect width="400" height="400" fill="#0F172A"/>
+                                <!-- Window Frame -->
+                                <rect x="35" y="45" width="330" height="230" rx="14" fill="#151D2E" stroke="#3B82F6" stroke-width="2" stroke-opacity="0.4"/>
+                                <circle cx="60" cy="68" r="5" fill="#EF4444"/>
+                                <circle cx="78" cy="68" r="5" fill="#F59E0B"/>
+                                <circle cx="96" cy="68" r="5" fill="#10B981"/>
+                                <!-- Code Lines -->
+                                <rect x="60" y="98" width="95" height="10" rx="5" fill="#3B82F6"/>
+                                <rect x="165" y="98" width="65" height="10" rx="5" fill="#06B6D4"/>
+                                <rect x="80" y="122" width="140" height="10" rx="5" fill="#A1A1AA" opacity="0.5"/>
+                                <rect x="80" y="146" width="185" height="10" rx="5" fill="#3B82F6" opacity="0.7"/>
+                                <rect x="100" y="170" width="120" height="10" rx="5" fill="#06B6D4" opacity="0.8"/>
+                                <rect x="80" y="194" width="160" height="10" rx="5" fill="#A1A1AA" opacity="0.4"/>
+                                <rect x="60" y="218" width="85" height="10" rx="5" fill="#3B82F6"/>
+                                <!-- Bottom Status Bar -->
+                                <rect x="35" y="300" width="330" height="55" rx="12" fill="#151D2E" stroke="#06B6D4" stroke-width="1.5" stroke-opacity="0.3"/>
+                                <text x="200" y="333" text-anchor="middle" fill="#FFFFFF" font-family="Poppins, sans-serif" font-size="16" font-weight="600">&lt;FahriIman /&gt;</text>
+                            </svg>
+                        </div>
+
+                        <div class="grid grid-cols-2 gap-3 text-center">
+                            <div class="p-3.5 rounded-xl bg-navy/80 border border-slate-800">
+                                <p class="font-heading text-2xl font-bold text-primary">5+</p>
+                                <p class="text-xs text-textMuted mt-0.5">Core Technologies</p>
+                            </div>
+                            <div class="p-3.5 rounded-xl bg-navy/80 border border-slate-800">
+                                <p class="font-heading text-2xl font-bold text-accent">100%</p>
+                                <p class="text-xs text-textMuted mt-0.5">Responsive Focus</p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Right Description & Info -->
+                <div class="lg:col-span-7 space-y-6 reveal">
+                    <h3 class="font-heading text-2xl sm:text-3xl font-bold text-white leading-snug">
+                        Halo! Saya <span class="text-primary">Fahri Iman</span>, seorang pelajar yang bersemangat membangun solusi digital modern.
+                    </h3>
+
+                    <div class="space-y-4 text-textMuted text-base leading-relaxed">
+                        <p>
+                            Berawal dari ketertarikan saya sebagai seorang pelajar terhadap dunia pemrograman dan teknologi digital, saya mulai mendalami bidang <strong class="text-white font-medium">Web Development</strong> untuk memahami bagaimana sebuah ide kreatif dapat diubah menjadi website yang interaktif dan bermanfaat.
+                        </p>
+                        <p>
+                            Selama perjalanan belajar saya, saya telah menguasai fondasi pengembangan web modern seperti <span class="text-accent font-medium">HTML5, CSS3, JavaScript, Vue.js,</span> serta <span class="text-primary font-medium">Tailwind CSS</span>. Saya selalu memperhatikan kebersihan kode, kecepatan akses, dan pengalaman pengguna (UI/UX) yang responsif di berbagai ukuran layar.
+                        </p>
+                        <p>
+                            Tujuan utama saya adalah terus berkembang dan menjadi seorang <strong class="text-white font-medium">Professional Web Developer</strong> yang mampu berkontribusi dalam tim maupun membantu klien mewujudkan produk digital berkualitas tinggi.
+                        </p>
+                    </div>
+
+                    <!-- Short Personal Info Grid -->
+                    <div class="grid grid-cols-1 sm:grid-cols-2 gap-4 pt-2">
+                        <div class="flex items-center gap-3.5 p-3.5 rounded-xl bg-card border border-slate-800">
+                            <div class="w-10 h-10 rounded-lg bg-primary/15 text-primary flex items-center justify-center shrink-0">
+                                <i class="fa-solid fa-user-tie"></i>
+                            </div>
+                            <div>
+                                <p class="text-xs text-textMuted">Nama Lengkap</p>
+                                <p class="text-sm font-semibold text-white">Fahri Iman</p>
+                            </div>
+                        </div>
+                        <div class="flex items-center gap-3.5 p-3.5 rounded-xl bg-card border border-slate-800">
+                            <div class="w-10 h-10 rounded-lg bg-accent/15 text-accent flex items-center justify-center shrink-0">
+                                <i class="fa-solid fa-code-branch"></i>
+                            </div>
+                            <div>
+                                <p class="text-xs text-textMuted">Spesialisasi</p>
+                                <p class="text-sm font-semibold text-white">Frontend & UI/UX Web</p>
+                            </div>
+                        </div>
+                        <div class="flex items-center gap-3.5 p-3.5 rounded-xl bg-card border border-slate-800">
+                            <div class="w-10 h-10 rounded-lg bg-primary/15 text-primary flex items-center justify-center shrink-0">
+                                <i class="fa-solid fa-graduation-cap"></i>
+                            </div>
+                            <div>
+                                <p class="text-xs text-textMuted">Latar Belakang</p>
+                                <p class="text-sm font-semibold text-white">Student & Web Enthusiast</p>
+                            </div>
+                        </div>
+                        <div class="flex items-center gap-3.5 p-3.5 rounded-xl bg-card border border-slate-800">
+                            <div class="w-10 h-10 rounded-lg bg-emerald-500/15 text-emerald-400 flex items-center justify-center shrink-0">
+                                <i class="fa-solid fa-circle-check"></i>
+                            </div>
+                            <div>
+                                <p class="text-xs text-textMuted">Status</p>
+                                <p class="text-sm font-semibold text-emerald-400">Open for Projects / Internship</p>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="pt-3">
+                        <button onclick="openCVModal()" class="inline-flex items-center gap-2.5 px-6 py-3.5 rounded-xl bg-gradient-brand text-white font-semibold text-sm shadow-lg hover:scale-[1.02] active:scale-95 transition-all glow-primary">
+                            <i class="fa-solid fa-file-arrow-down"></i>
+                            <span>Download CV</span>
+                        </button>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- ==================== 4. SKILLS SECTION ==================== -->
+    <section id="skills" class="py-20 sm:py-28 bg-card/30 border-t border-slate-800/70">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="text-center max-w-2xl mx-auto mb-16 reveal">
+                <span class="text-accent font-semibold text-sm tracking-widest uppercase">Technical Stack</span>
+                <h2 class="font-heading text-3xl sm:text-4xl font-bold text-white mt-2">My <span class="text-gradient">Skills</span></h2>
+                <p class="text-textMuted mt-3 text-sm sm:text-base">
+                    Teknologi, perangkat pengembangan, dan keahlian desain yang saya gunakan untuk membangun website modern.
+                </p>
+            </div>
+
+            <!-- 3 Categories Grid -->
+            <div class="grid grid-cols-1 lg:grid-cols-3 gap-8">
+                
+                <!-- Category 1: Frontend Development -->
+                <div class="rounded-2xl bg-card border border-slate-800 hover:border-primary/50 p-6 sm:p-7 transition-all duration-300 shadow-xl reveal">
+                    <div class="flex items-center gap-3.5 mb-6">
+                        <div class="w-12 h-12 rounded-xl bg-primary/15 border border-primary/30 text-primary flex items-center justify-center text-xl">
+                            <i class="fa-solid fa-laptop-code"></i>
+                        </div>
+                        <div>
+                            <h3 class="font-heading text-xl font-bold text-white">Frontend Development</h3>
+                            <p class="text-xs text-textMuted">Core Web Technologies</p>
+                        </div>
+                    </div>
+
+                    <div class="space-y-4">
+                        <!-- HTML5 -->
+                        <div class="space-y-1.5">
+                            <div class="flex justify-between items-center text-sm">
+                                <span class="font-medium text-white flex items-center gap-2">
+                                    <i class="fa-brands fa-html5 text-orange-500"></i> HTML5
+                                </span>
+                                <span class="text-accent font-semibold text-xs">92%</span>
+                            </div>
+                            <div class="w-full h-2 bg-navy rounded-full overflow-hidden">
+                                <div class="h-full bg-gradient-brand rounded-full" style="width: 92%"></div>
+                            </div>
+                        </div>
+
+                        <!-- CSS3 -->
+                        <div class="space-y-1.5">
+                            <div class="flex justify-between items-center text-sm">
+                                <span class="font-medium text-white flex items-center gap-2">
+                                    <i class="fa-brands fa-css3-alt text-blue-500"></i> CSS3
+                                </span>
+                                <span class="text-accent font-semibold text-xs">88%</span>
+                            </div>
+                            <div class="w-full h-2 bg-navy rounded-full overflow-hidden">
+                                <div class="h-full bg-gradient-brand rounded-full" style="width: 88%"></div>
+                            </div>
+                        </div>
+
+                        <!-- JavaScript -->
+                        <div class="space-y-1.5">
+                            <div class="flex justify-between items-center text-sm">
+                                <span class="font-medium text-white flex items-center gap-2">
+                                    <i class="fa-brands fa-js text-yellow-400"></i> JavaScript
+                                </span>
+                                <span class="text-accent font-semibold text-xs">82%</span>
+                            </div>
+                            <div class="w-full h-2 bg-navy rounded-full overflow-hidden">
+                                <div class="h-full bg-gradient-brand rounded-full" style="width: 82%"></div>
+                            </div>
+                        </div>
+
+                        <!-- Vue.js -->
+                        <div class="space-y-1.5">
+                            <div class="flex justify-between items-center text-sm">
+                                <span class="font-medium text-white flex items-center gap-2">
+                                    <i class="fa-brands fa-vuejs text-emerald-400"></i> Vue.js
+                                </span>
+                                <span class="text-accent font-semibold text-xs">80%</span>
+                            </div>
+                            <div class="w-full h-2 bg-navy rounded-full overflow-hidden">
+                                <div class="h-full bg-gradient-brand rounded-full" style="width: 80%"></div>
+                            </div>
+                        </div>
+
+                        <!-- Tailwind CSS -->
+                        <div class="space-y-1.5">
+                            <div class="flex justify-between items-center text-sm">
+                                <span class="font-medium text-white flex items-center gap-2">
+                                    <i class="fa-solid fa-wind text-cyan-400"></i> Tailwind CSS
+                                </span>
+                                <span class="text-accent font-semibold text-xs">90%</span>
+                            </div>
+                            <div class="w-full h-2 bg-navy rounded-full overflow-hidden">
+                                <div class="h-full bg-gradient-brand rounded-full" style="width: 90%"></div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Category 2: Tools -->
+                <div class="rounded-2xl bg-card border border-slate-800 hover:border-accent/50 p-6 sm:p-7 transition-all duration-300 shadow-xl reveal">
+                    <div class="flex items-center gap-3.5 mb-6">
+                        <div class="w-12 h-12 rounded-xl bg-accent/15 border border-accent/30 text-accent flex items-center justify-center text-xl">
+                            <i class="fa-solid fa-screwdriver-wrench"></i>
+                        </div>
+                        <div>
+                            <h3 class="font-heading text-xl font-bold text-white">Tools</h3>
+                            <p class="text-xs text-textMuted">Development & Workflow</p>
+                        </div>
+                    </div>
+
+                    <div class="grid grid-cols-1 gap-3">
+                        <div class="flex items-center justify-between p-3.5 rounded-xl bg-navy/80 border border-slate-800/90 hover:border-primary/40 transition-colors">
+                            <div class="flex items-center gap-3">
+                                <i class="fa-solid fa-code text-blue-400 text-lg w-6 text-center"></i>
+                                <span class="font-medium text-sm text-white">Visual Studio Code</span>
+                            </div>
+                            <span class="text-xs px-2.5 py-1 rounded-md bg-primary/15 text-primary font-medium">Daily IDE</span>
+                        </div>
+
+                        <div class="flex items-center justify-between p-3.5 rounded-xl bg-navy/80 border border-slate-800/90 hover:border-primary/40 transition-colors">
+                            <div class="flex items-center gap-3">
+                                <i class="fa-brands fa-git-alt text-orange-500 text-lg w-6 text-center"></i>
+                                <span class="font-medium text-sm text-white">Git</span>
+                            </div>
+                            <span class="text-xs px-2.5 py-1 rounded-md bg-accent/15 text-accent font-medium">Version Control</span>
+                        </div>
+
+                        <div class="flex items-center justify-between p-3.5 rounded-xl bg-navy/80 border border-slate-800/90 hover:border-primary/40 transition-colors">
+                            <div class="flex items-center gap-3">
+                                <i class="fa-brands fa-github text-white text-lg w-6 text-center"></i>
+                                <span class="font-medium text-sm text-white">GitHub</span>
+                            </div>
+                            <span class="text-xs px-2.5 py-1 rounded-md bg-primary/15 text-primary font-medium">Collaboration</span>
+                        </div>
+
+                        <div class="flex items-center justify-between p-3.5 rounded-xl bg-navy/80 border border-slate-800/90 hover:border-primary/40 transition-colors">
+                            <div class="flex items-center gap-3">
+                                <i class="fa-brands fa-figma text-purple-400 text-lg w-6 text-center"></i>
+                                <span class="font-medium text-sm text-white">Figma</span>
+                            </div>
+                            <span class="text-xs px-2.5 py-1 rounded-md bg-accent/15 text-accent font-medium">UI/UX Mockup</span>
+                        </div>
+
+                        <div class="flex items-center justify-between p-3.5 rounded-xl bg-navy/80 border border-slate-800/90 hover:border-primary/40 transition-colors">
+                            <div class="flex items-center gap-3">
+                                <i class="fa-solid fa-palette text-cyan-400 text-lg w-6 text-center"></i>
+                                <span class="font-medium text-sm text-white">Canva</span>
+                            </div>
+                            <span class="text-xs px-2.5 py-1 rounded-md bg-primary/15 text-primary font-medium">Visual Assets</span>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Category 3: Design -->
+                <div class="rounded-2xl bg-card border border-slate-800 hover:border-primary/50 p-6 sm:p-7 transition-all duration-300 shadow-xl reveal">
+                    <div class="flex items-center gap-3.5 mb-6">
+                        <div class="w-12 h-12 rounded-xl bg-primary/15 border border-primary/30 text-primary flex items-center justify-center text-xl">
+                            <i class="fa-solid fa-pen-nib"></i>
+                        </div>
+                        <div>
+                            <h3 class="font-heading text-xl font-bold text-white">Design</h3>
+                            <p class="text-xs text-textMuted">UI/UX & Product Thinking</p>
+                        </div>
+                    </div>
+
+                    <div class="grid grid-cols-1 gap-3">
+                        <div class="flex items-center justify-between p-3.5 rounded-xl bg-navy/80 border border-slate-800/90 hover:border-accent/40 transition-colors">
+                            <div class="flex items-center gap-3">
+                                <i class="fa-solid fa-layer-group text-accent text-base w-6 text-center"></i>
+                                <span class="font-medium text-sm text-white">UI Design</span>
+                            </div>
+                            <i class="fa-solid fa-check text-accent text-xs"></i>
+                        </div>
+
+                        <div class="flex items-center justify-between p-3.5 rounded-xl bg-navy/80 border border-slate-800/90 hover:border-accent/40 transition-colors">
+                            <div class="flex items-center gap-3">
+                                <i class="fa-solid fa-users-viewfinder text-primary text-base w-6 text-center"></i>
+                                <span class="font-medium text-sm text-white">UX Design</span>
+                            </div>
+                            <i class="fa-solid fa-check text-accent text-xs"></i>
+                        </div>
+
+                        <div class="flex items-center justify-between p-3.5 rounded-xl bg-navy/80 border border-slate-800/90 hover:border-accent/40 transition-colors">
+                            <div class="flex items-center gap-3">
+                                <i class="fa-solid fa-mobile-screen-button text-accent text-base w-6 text-center"></i>
+                                <span class="font-medium text-sm text-white">Responsive Design</span>
+                            </div>
+                            <i class="fa-solid fa-check text-accent text-xs"></i>
+                        </div>
+
+                        <div class="flex items-center justify-between p-3.5 rounded-xl bg-navy/80 border border-slate-800/90 hover:border-accent/40 transition-colors">
+                            <div class="flex items-center gap-3">
+                                <i class="fa-solid fa-border-all text-primary text-base w-6 text-center"></i>
+                                <span class="font-medium text-sm text-white">Wireframing</span>
+                            </div>
+                            <i class="fa-solid fa-check text-accent text-xs"></i>
+                        </div>
+
+                        <div class="flex items-center justify-between p-3.5 rounded-xl bg-navy/80 border border-slate-800/90 hover:border-accent/40 transition-colors">
+                            <div class="flex items-center gap-3">
+                                <i class="fa-solid fa-wand-magic-sparkles text-accent text-base w-6 text-center"></i>
+                                <span class="font-medium text-sm text-white">Prototyping</span>
+                            </div>
+                            <i class="fa-solid fa-check text-accent text-xs"></i>
+                        </div>
+                    </div>
+                </div>
+
+            </div>
+        </div>
+    </section>
+
+    <!-- ==================== 5. PROJECTS SECTION ==================== -->
+    <section id="projects" class="py-20 sm:py-28 border-t border-slate-800/70">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="flex flex-col md:flex-row md:items-end justify-between mb-12 gap-6 reveal">
+                <div>
+                    <span class="text-accent font-semibold text-sm tracking-widest uppercase">Featured Work</span>
+                    <h2 class="font-heading text-3xl sm:text-4xl font-bold text-white mt-2">My <span class="text-gradient">Projects</span></h2>
+                </div>
+
+                <!-- Filter Buttons -->
+                <div class="flex flex-wrap gap-2">
+                    <button onclick="filterProjects('all', this)" class="filter-btn active px-4 py-2 rounded-xl text-xs sm:text-sm font-semibold bg-gradient-brand text-white shadow-md transition-all">
+                        All Projects
+                    </button>
+                    <button onclick="filterProjects('web', this)" class="filter-btn px-4 py-2 rounded-xl text-xs sm:text-sm font-semibold bg-card text-textMuted hover:text-white border border-slate-800 transition-all">
+                        Web Development
+                    </button>
+                    <button onclick="filterProjects('uiux', this)" class="filter-btn px-4 py-2 rounded-xl text-xs sm:text-sm font-semibold bg-card text-textMuted hover:text-white border border-slate-800 transition-all">
+                        Landing Page & UI
+                    </button>
+                </div>
+            </div>
+
+            <!-- Projects Grid -->
+            <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8">
+                
+                <!-- Project 1: Personal Portfolio Website -->
+                <article data-category="web uiux" class="project-card group rounded-2xl bg-card border border-slate-800 hover:border-primary/60 overflow-hidden flex flex-col justify-between transition-all duration-300 hover:-translate-y-1.5 shadow-xl reveal">
+                    <div>
+                        <!-- Custom Thumbnail SVG -->
+                     <img src="mocha.png" alt="" srcset="">
+
+                        <div class="p-6">
+                            <h3 class="font-heading text-xl font-bold text-white group-hover:text-primary transition-colors">
+                                𝔼𝕊 𝕄𝕆ℂℍℍ𝔸
+                            </h3>
+                            <p class="text-textMuted text-sm mt-2.5 leading-relaxed">
+                                Website untuk memperkenalkan diri dan menampilkan kemampuan programming, riwayat belajar, serta koleksi proyek dengan desain modern, responsif, dan interaktif.
+                            </p>
+
+                            <!-- Tech Stack Badges -->
+                            <div class="flex flex-wrap gap-2 mt-4">
+                                <span class="px-2.5 py-1 rounded-md bg-navy text-xs font-medium text-primary border border-primary/20">HTML5</span>
+                                <span class="px-2.5 py-1 rounded-md bg-navy text-xs font-medium text-accent border border-accent/20">Tailwind CSS</span>
+                                <span class="px-2.5 py-1 rounded-md bg-navy text-xs font-medium text-yellow-300 border border-yellow-400/20">JavaScript</span>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Card Actions -->
+                    <div class="px-6 pb-6 pt-2 flex items-center gap-3">
+                        <button onclick="openProjectModal('Personal Portfolio Website', 'Website portfolio pribadi Fahri Iman yang dirancang dengan konsep Modern Minimalist & Futuristic Dark Mode. Dilengkapi animasi typing text, filter proyek interaktif, dan layout responsif.', 'HTML5, Tailwind CSS, JavaScript', 'https://github.com/fahriiman/portfolio')" class="flex-1 inline-flex items-center justify-center gap-2 px-4 py-2.5 rounded-xl bg-gradient-brand text-white text-xs sm:text-sm font-semibold hover:opacity-95 transition-all">
+                            <i class="fa-solid fa-arrow-up-right-from-square"></i>
+                            <span>Live Demo</span>
+                        </button>
+                        <a href="https://github.com" target="_blank" rel="noopener noreferrer" class="inline-flex items-center justify-center gap-2 px-4 py-2.5 rounded-xl bg-navy hover:bg-slate-800 text-textMuted hover:text-white border border-slate-700 text-xs sm:text-sm font-semibold transition-all">
+                            <i class="fa-brands fa-github"></i>
+                            <span>Source Code</span>
+                        </a>
+                    </div>
+                </article>
+
+                <!-- Project 2: Es Mocha Website -->
+                <article data-category="web uiux" class="project-card group rounded-2xl bg-card border border-slate-800 hover:border-accent/60 overflow-hidden flex flex-col justify-between transition-all duration-300 hover:-translate-y-1.5 shadow-xl reveal">
+                    <div>
+                        <!-- Custom Thumbnail SVG -->
+                      <img src="padang.png" alt="">
+
+                        <div class="p-6">
+                            <h3 class="font-heading text-xl font-bold text-white group-hover:text-accent transition-colors">
+                                ℕ𝔸𝕊𝕀 ℙ𝔸𝔻ℕ𝔸𝔾
+                            </h3>
+                            <p class="text-textMuted text-sm mt-2.5 leading-relaxed">
+                                Website promosi minuman dengan desain modern dan responsif. Menampilkan katalog varian rasa Es Mocha, promo spesial, testimoni pelanggan, serta tombol pemesanan cepat.
+                            </p>
+
+                            <!-- Tech Stack Badges -->
+                            <div class="flex flex-wrap gap-2 mt-4">
+                                <span class="px-2.5 py-1 rounded-md bg-navy text-xs font-medium text-primary border border-primary/20">HTML5</span>
+                                <span class="px-2.5 py-1 rounded-md bg-navy text-xs font-medium text-accent border border-accent/20">CSS3</span>
+                                <span class="px-2.5 py-1 rounded-md bg-navy text-xs font-medium text-emerald-400 border border-emerald-400/20">Vue.js</span>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Card Actions -->
+                    <div class="px-6 pb-6 pt-2 flex items-center gap-3">
+                        <button onclick="openProjectModal('Es Mocha Website', 'Website promosi brand minuman Es Mocha dengan tampilan visual menggugah selera, katalog menu interaktif berbasis Vue.js, serta desain mobile-first yang responsif.', 'HTML5, CSS3, JavaScript, Vue.js', 'https://github.com/fahriiman/es-mocha-web')" class="flex-1 inline-flex items-center justify-center gap-2 px-4 py-2.5 rounded-xl bg-gradient-brand text-white text-xs sm:text-sm font-semibold hover:opacity-95 transition-all">
+                            <i class="fa-solid fa-arrow-up-right-from-square"></i>
+                            <span>Live Demo</span>
+                        </button>
+                        <a href="https://github.com" target="_blank" rel="noopener noreferrer" class="inline-flex items-center justify-center gap-2 px-4 py-2.5 rounded-xl bg-navy hover:bg-slate-800 text-textMuted hover:text-white border border-slate-700 text-xs sm:text-sm font-semibold transition-all">
+                            <i class="fa-brands fa-github"></i>
+                            <span>Source Code</span>
+                        </a>
+                    </div>
+                </article>
+
+                <!-- Project 3: TaskFlow Student Planner -->
+                <article data-category="web" class="project-card group rounded-2xl bg-card border border-slate-800 hover:border-primary/60 overflow-hidden flex flex-col justify-between transition-all duration-300 hover:-translate-y-1.5 shadow-xl reveal">
+                    <div>
+                        <!-- Custom Thumbnail SVG -->
+                        
+                        <img src="kasir.png" alt="">
+
+                        <div class="p-6">
+                            <h3 class="font-heading text-xl font-bold text-white group-hover:text-primary transition-colors">
+                                toko kasir
+                            </h3>
+                            <p class="text-textMuted text-sm mt-2.5 leading-relaxed">
+                                Aplikasi web manajemen tugas dan jadwal belajar harian untuk membantu pelajar maupun developer mencatat progres coding secara terstruktur.
+                            </p>
+
+                            <!-- Tech Stack Badges -->
+                            <div class="flex flex-wrap gap-2 mt-4">
+                                <span class="px-2.5 py-1 rounded-md bg-navy text-xs font-medium text-emerald-400 border border-emerald-400/20">Vue.js</span>
+                                <span class="px-2.5 py-1 rounded-md bg-navy text-xs font-medium text-accent border border-accent/20">Tailwind CSS</span>
+                                <span class="px-2.5 py-1 rounded-md bg-navy text-xs font-medium text-yellow-300 border border-yellow-400/20">LocalStorage</span>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Card Actions -->
+                    <div class="px-6 pb-6 pt-2 flex items-center gap-3">
+                        <button onclick="openProjectModal('DevTask Productivity App', 'Aplikasi web To-Do & Study Tracker yang dibangun dengan Vue.js dan Tailwind CSS, mendukung penyimpanan data otomatis di browser serta filter status tugas.', 'Vue.js, Tailwind CSS, JavaScript', 'https://github.com/fahriiman/devtask-app')" class="flex-1 inline-flex items-center justify-center gap-2 px-4 py-2.5 rounded-xl bg-gradient-brand text-white text-xs sm:text-sm font-semibold hover:opacity-95 transition-all">
+                            <i class="fa-solid fa-arrow-up-right-from-square"></i>
+                            <span>Live Demo</span>
+                        </button>
+                        <a href="https://github.com" target="_blank" rel="noopener noreferrer" class="inline-flex items-center justify-center gap-2 px-4 py-2.5 rounded-xl bg-navy hover:bg-slate-800 text-textMuted hover:text-white border border-slate-700 text-xs sm:text-sm font-semibold transition-all">
+                            <i class="fa-brands fa-github"></i>
+                            <span>Source Code</span>
+                        </a>
+                    </div>
+                </article>
+
+            </div>
+        </div>
+    </section>
+
+    <!-- ==================== 6. SERVICES SECTION ==================== -->
+    <section id="services" class="py-20 sm:py-28 bg-card/30 border-t border-slate-800/70">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="text-center max-w-2xl mx-auto mb-16 reveal">
+                <span class="text-accent font-semibold text-sm tracking-widest uppercase">What I Can Do</span>
+                <h2 class="font-heading text-3xl sm:text-4xl font-bold text-white mt-2">My <span class="text-gradient">Services</span></h2>
+                <p class="text-textMuted mt-3 text-sm sm:text-base">
+                    Layanan pembuatan dan pengembangan website yang fokus pada estetika modern, performa cepat, dan kemudahan penggunaan.
+                </p>
+            </div>
+
+            <div class="grid grid-cols-1 md:grid-cols-3 gap-8">
+                <!-- Service 1 -->
+                <div class="p-7 rounded-2xl bg-card border border-slate-800 hover:border-primary/50 transition-all duration-300 hover:-translate-y-1 shadow-lg reveal">
+                    <div class="w-14 h-14 rounded-2xl bg-primary/15 border border-primary/30 text-primary flex items-center justify-center text-2xl mb-6">
+                        <i class="fa-solid fa-window-maximize"></i>
+                    </div>
+                    <h3 class="font-heading text-xl font-bold text-white mb-3">Responsive Web Development</h3>
+                    <p class="text-textMuted text-sm leading-relaxed">
+                        Membangun website yang tampil optimal dan rapi di semua perangkat mulai dari smartphone, tablet, hingga layar desktop menggunakan HTML5, CSS3, dan Tailwind CSS.
+                    </p>
+                </div>
+
+                <!-- Service 2 -->
+                <div class="p-7 rounded-2xl bg-card border border-slate-800 hover:border-accent/50 transition-all duration-300 hover:-translate-y-1 shadow-lg reveal">
+                    <div class="w-14 h-14 rounded-2xl bg-accent/15 border border-accent/30 text-accent flex items-center justify-center text-2xl mb-6">
+                        <i class="fa-brands fa-vuejs"></i>
+                    </div>
+                    <h3 class="font-heading text-xl font-bold text-white mb-3">Frontend Implementation</h3>
+                    <p class="text-textMuted text-sm leading-relaxed">
+                        Mengubah desain antarmuka menjadi komponen web yang interaktif dan dinamis menggunakan JavaScript modern dan framework Vue.js dengan struktur kode yang bersih.
+                    </p>
+                </div>
+
+                <!-- Service 3 -->
+                <div class="p-7 rounded-2xl bg-card border border-slate-800 hover:border-primary/50 transition-all duration-300 hover:-translate-y-1 shadow-lg reveal">
+                    <div class="w-14 h-14 rounded-2xl bg-primary/15 border border-primary/30 text-primary flex items-center justify-center text-2xl mb-6">
+                        <i class="fa-solid fa-compass-drafting"></i>
+                    </div>
+                    <h3 class="font-heading text-xl font-bold text-white mb-3">UI/UX & Landing Page Design</h3>
+                    <p class="text-textMuted text-sm leading-relaxed">
+                        Merancang wireframe, prototype, serta landing page promosi produk atau portfolio pribadi dengan fokus pada kenyamanan pengguna (UX) dan visual yang elegan.
+                    </p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- ==================== 7. CONTACT SECTION ==================== -->
+    <section id="contact" class="py-20 sm:py-28 border-t border-slate-800/70 relative overflow-hidden">
+        <div class="absolute bottom-0 left-1/2 -translate-x-1/2 w-96 h-96 bg-primary/15 rounded-full blur-[140px] pointer-events-none"></div>
+
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 relative z-10">
+            <div class="text-center max-w-2xl mx-auto mb-16 reveal">
+                <span class="text-accent font-semibold text-sm tracking-widest uppercase">Get In Touch</span>
+                <h2 class="font-heading text-3xl sm:text-4xl font-bold text-white mt-2">Contact <span class="text-gradient">Me</span></h2>
+                <p class="text-textMuted mt-3 text-sm sm:text-base">
+                    Tertarik berkolaborasi, memiliki proyek website, atau ingin berdiskusi seputar web development? Jangan ragu untuk menghubungi saya!
+                </p>
+            </div>
+
+            <div class="grid grid-cols-1 lg:grid-cols-12 gap-10">
+                <!-- Left Contact Info -->
+                <div class="lg:col-span-5 space-y-5 reveal">
+                    <div class="p-6 rounded-2xl bg-card border border-slate-800 flex items-start gap-4">
+                        <div class="w-12 h-12 rounded-xl bg-primary/15 text-primary flex items-center justify-center text-xl shrink-0">
+                            <i class="fa-solid fa-envelope"></i>
+                        </div>
+                        <div>
+                            <h3 class="font-heading font-semibold text-white text-base">Email</h3>
+                            <p class="text-textMuted text-sm mt-1">fahri.iman.dev@gmail.com</p>
+                            <button onclick="copyEmail()" class="mt-2 inline-flex items-center gap-1.5 text-xs font-medium text-accent hover:underline">
+                                <i class="fa-regular fa-copy"></i>
+                                <span>Salin Alamat Email</span>
+                            </button>
+                        </div>
+                    </div>
+
+                    <div class="p-6 rounded-2xl bg-card border border-slate-800 flex items-start gap-4">
+                        <div class="w-12 h-12 rounded-xl bg-accent/15 text-accent flex items-center justify-center text-xl shrink-0">
+                            <i class="fa-solid fa-location-dot"></i>
+                        </div>
+                        <div>
+                            <h3 class="font-heading font-semibold text-white text-base">Location</h3>
+                            <p class="text-textMuted text-sm mt-1">Indonesia (Available for Remote Work)</p>
+                        </div>
+                    </div>
+
+                    <div class="p-6 rounded-2xl bg-card border border-slate-800">
+                        <h3 class="font-heading font-semibold text-white text-base mb-4">Social Profiles</h3>
+                        <div class="flex items-center gap-3">
+                            <a href="https://github.com" target="_blank" rel="noopener noreferrer" class="flex-1 py-3 px-4 rounded-xl bg-navy hover:bg-primary/15 border border-slate-800 hover:border-primary text-center text-sm font-medium text-white transition-all">
+                                <i class="fa-brands fa-github mr-1.5"></i> GitHub
+                            </a>
+                            <a href="https://linkedin.com" target="_blank" rel="noopener noreferrer" class="flex-1 py-3 px-4 rounded-xl bg-navy hover:bg-primary/15 border border-slate-800 hover:border-primary text-center text-sm font-medium text-white transition-all">
+                                <i class="fa-brands fa-linkedin mr-1.5 text-primary"></i> LinkedIn
+                            </a>
+                            <a href="https://instagram.com" target="_blank" rel="noopener noreferrer" class="flex-1 py-3 px-4 rounded-xl bg-navy hover:bg-accent/15 border border-slate-800 hover:border-accent text-center text-sm font-medium text-white transition-all">
+                                <i class="fa-brands fa-instagram mr-1.5 text-accent"></i> Instagram
+                            </a>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Right Contact Form -->
+                <div class="lg:col-span-7 reveal">
+                    <form id="contact-form" onsubmit="handleContactSubmit(event)" class="p-6 sm:p-8 rounded-2xl bg-card border border-slate-800 shadow-xl space-y-5">
+                        <div class="grid grid-cols-1 sm:grid-cols-2 gap-5">
+                            <div>
+                                <label for="name" class="block text-xs font-semibold uppercase tracking-wider text-textMuted mb-2">Nama Lengkap</label>
+                                <input type="text" id="name" required placeholder="Masukkan nama Anda" class="w-full px-4 py-3 rounded-xl bg-navy border border-slate-700 text-white placeholder-slate-500 text-sm focus:outline-none focus:border-primary transition-colors">
+                            </div>
+                            <div>
+                                <label for="email" class="block text-xs font-semibold uppercase tracking-wider text-textMuted mb-2">Alamat Email</label>
+                                <input type="email" id="email" required placeholder="nama@email.com" class="w-full px-4 py-3 rounded-xl bg-navy border border-slate-700 text-white placeholder-slate-500 text-sm focus:outline-none focus:border-primary transition-colors">
+                            </div>
+                        </div>
+
+                        <div>
+                            <label for="subject" class="block text-xs font-semibold uppercase tracking-wider text-textMuted mb-2">Subjek</label>
+                            <input type="text" id="subject" required placeholder="Contoh: Kolaborasi Proyek Website" class="w-full px-4 py-3 rounded-xl bg-navy border border-slate-700 text-white placeholder-slate-500 text-sm focus:outline-none focus:border-primary transition-colors">
+                        </div>
+
+                        <div>
+                            <label for="message" class="block text-xs font-semibold uppercase tracking-wider text-textMuted mb-2">Pesan</label>
+                            <textarea id="message" rows="4" required placeholder="Tuliskan detail pesan atau kebutuhan Anda..." class="w-full px-4 py-3 rounded-xl bg-navy border border-slate-700 text-white placeholder-slate-500 text-sm focus:outline-none focus:border-primary transition-colors resize-none"></textarea>
+                        </div>
+
+                        <button type="submit" class="w-full sm:w-auto inline-flex items-center justify-center gap-2.5 px-8 py-3.5 rounded-xl bg-gradient-brand text-white font-semibold text-sm shadow-lg hover:opacity-95 active:scale-95 transition-all glow-primary">
+                            <i class="fa-solid fa-paper-plane"></i>
+                            <span>Kirim Pesan</span>
+                        </button>
+                    </form>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- ==================== 8. FOOTER ==================== -->
+    <footer class="py-8 bg-card/60 border-t border-slate-800">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 flex flex-col sm:flex-row items-center justify-between gap-4">
+            <div class="flex items-center gap-2">
+                <span class="font-heading font-bold text-lg text-white">Fahri<span class="text-accent">.dev</span></span>
+                <span class="text-textMuted text-sm">| Junior Web Developer</span>
+            </div>
+
+            <p class="text-textMuted text-xs sm:text-sm text-center">
+                &copy; 2026 Fahri Iman. Crafted with <i class="fa-solid fa-heart text-primary mx-0.5"></i> & Tailwind CSS.
+            </p>
+
+            <a href="#home" aria-label="Back to top" class="w-10 h-10 rounded-xl bg-navy border border-slate-700 hover:border-accent text-textMuted hover:text-accent flex items-center justify-center transition-all">
+                <i class="fa-solid fa-arrow-up"></i>
+            </a>
+        </div>
+    </footer>
+
+    <!-- ==================== INTERACTIVE MODALS & TOAST ==================== -->
+
+    <!-- CV Preview & Download Modal -->
+    <div id="cv-modal" class="fixed inset-0 z-50 hidden items-center justify-center bg-black/75 backdrop-blur-sm p-4">
+        <div class="bg-card border border-slate-700 rounded-2xl max-w-lg w-full p-6 sm:p-7 shadow-2xl relative">
+            <button onclick="closeCVModal()" aria-label="Close modal" class="absolute top-4 right-4 w-9 h-9 rounded-lg bg-navy text-textMuted hover:text-white flex items-center justify-center">
+                <i class="fa-solid fa-xmark"></i>
+            </button>
+
+            <div class="flex items-center gap-3 mb-5">
+                <div class="w-11 h-11 rounded-xl bg-gradient-brand text-white flex items-center justify-center text-lg">
+                    <i class="fa-solid fa-file-lines"></i>
+                </div>
+                <div>
+                    <h3 class="font-heading text-lg font-bold text-white">Curriculum Vitae</h3>
+                    <p class="text-xs text-textMuted">Fahri Iman — Junior Web Developer</p>
+                </div>
+            </div>
+
+            <div class="p-4 rounded-xl bg-navy border border-slate-800 space-y-3 text-sm mb-6">
+                <div class="flex justify-between border-b border-slate-800 pb-2">
+                    <span class="text-textMuted">Nama:</span>
+                    <span class="text-white font-semibold">Fahri Iman</span>
+                </div>
+                <div class="flex justify-between border-b border-slate-800 pb-2">
+                    <span class="text-textMuted">Role:</span>
+                    <span class="text-accent font-medium">Junior Web Developer</span>
+                </div>
+                <div class="flex justify-between border-b border-slate-800 pb-2">
+                    <span class="text-textMuted">Tech Stack:</span>
+                    <span class="text-white text-right">HTML5, CSS3, JS, Vue.js, Tailwind</span>
+                </div>
+                <div class="flex justify-between">
+                    <span class="text-textMuted">Tools & Design:</span>
+                    <span class="text-white text-right">VS Code, Git, GitHub, Figma</span>
+                </div>
+            </div>
+
+            <div class="flex flex-col sm:flex-row gap-3">
+                <button onclick="downloadCVFile()" class="flex-1 inline-flex items-center justify-center gap-2 px-5 py-3 rounded-xl bg-gradient-brand text-white font-semibold text-sm shadow-lg hover:opacity-95 transition-all">
+                    <i class="fa-solid fa-download"></i>
+                    <span>Unduh File CV (.txt)</span>
+                </button>
+                <button onclick="closeCVModal()" class="px-5 py-3 rounded-xl bg-navy hover:bg-slate-800 text-textMuted hover:text-white border border-slate-700 text-sm font-medium transition-all">
+                    Tutup
+                </button>
+            </div>
+        </div>
+    </div>
+
+    <!-- Project Live Demo Preview Modal -->
+    <div id="project-modal" class="fixed inset-0 z-50 hidden items-center justify-center bg-black/75 backdrop-blur-sm p-4">
+        <div class="bg-card border border-slate-700 rounded-2xl max-w-lg w-full p-6 sm:p-7 shadow-2xl relative">
+            <button onclick="closeProjectModal()" aria-label="Close modal" class="absolute top-4 right-4 w-9 h-9 rounded-lg bg-navy text-textMuted hover:text-white flex items-center justify-center">
+                <i class="fa-solid fa-xmark"></i>
+            </button>
+
+            <span class="inline-block px-3 py-1 rounded-full bg-primary/15 text-primary text-xs font-semibold mb-2">Project Preview</span>
+            <h3 id="modal-project-title" class="font-heading text-2xl font-bold text-white">Project Title</h3>
+            <p id="modal-project-desc" class="text-textMuted text-sm mt-3 leading-relaxed">Description</p>
+
+            <div class="mt-4 p-3.5 rounded-xl bg-navy border border-slate-800">
+                <p class="text-xs text-textMuted uppercase tracking-wider mb-1">Teknologi yang Digunakan</p>
+                <p id="modal-project-tech" class="text-sm font-semibold text-accent">Tech Stack</p>
+            </div>
+
+            <div class="mt-6 flex flex-col sm:flex-row gap-3">
+                <a id="modal-project-repo" href="https://github.com" target="_blank" rel="noopener noreferrer" class="flex-1 inline-flex items-center justify-center gap-2 px-5 py-3 rounded-xl bg-gradient-brand text-white font-semibold text-sm hover:opacity-95 transition-all">
+                    <i class="fa-brands fa-github"></i>
+                    <span>Buka Repository GitHub</span>
+                </a>
+                <button onclick="closeProjectModal()" class="px-5 py-3 rounded-xl bg-navy hover:bg-slate-800 text-textMuted hover:text-white border border-slate-700 text-sm font-medium transition-all">
+                    Tutup
+                </button>
+            </div>
+        </div>
+    </div>
+
+    <!-- Notification Toast -->
+    <div id="toast" class="fixed bottom-6 right-6 z-50 transform translate-y-24 opacity-0 transition-all duration-300 pointer-events-none">
+        <div class="flex items-center gap-3 px-5 py-3.5 rounded-xl bg-card border border-accent/50 shadow-2xl text-white text-sm">
+            <i class="fa-solid fa-circle-check text-accent text-lg"></i>
+            <span id="toast-message">Pesan berhasil dikirim!</span>
+        </div>
+    </div>
+
+    <!-- ==================== JAVASCRIPT LOGIC ==================== -->
+    <script>
+        // 1. Typing Text Animation in Hero Section
+        const roles = [
+            "Junior Web Developer",
+            "Frontend Developer",
+            "UI/UX Enthusiast"
+        ];
+        let roleIndex = 0;
+        let charIndex = 0;
+        let isDeleting = false;
+        const typingElement = document.getElementById("typing-text");
+
+        function typeEffect() {
+            const currentRole = roles[roleIndex];
+            if (isDeleting) {
+                typingElement.textContent = currentRole.substring(0, charIndex - 1);
+                charIndex--;
+            } else {
+                typingElement.textContent = currentRole.substring(0, charIndex + 1);
+                charIndex++;
+            }
+
+            let speed = isDeleting ? 45 : 95;
+
+            if (!isDeleting && charIndex === currentRole.length) {
+                speed = 1800; // Pause at full word
+                isDeleting = true;
+            } else if (isDeleting && charIndex === 0) {
+                isDeleting = false;
+                roleIndex = (roleIndex + 1) % roles.length;
+                speed = 400;
+            }
+
+            setTimeout(typeEffect, speed);
+        }
+
+        // 2. Mobile Hamburger Menu Toggle
+        const mobileMenuBtn = document.getElementById("mobile-menu-btn");
+        const mobileMenu = document.getElementById("mobile-menu");
+        const menuIcon = document.getElementById("menu-icon");
+
+        mobileMenuBtn.addEventListener("click", () => {
+            const isHidden = mobileMenu.classList.contains("hidden");
+            if (isHidden) {
+                mobileMenu.classList.remove("hidden");
+                menuIcon.classList.remove("fa-bars");
+                menuIcon.classList.add("fa-xmark");
+            } else {
+                mobileMenu.classList.add("hidden");
+                menuIcon.classList.remove("fa-xmark");
+                menuIcon.classList.add("fa-bars");
+            }
+        });
+
+        // Close mobile menu when a link is clicked
+        document.querySelectorAll(".mobile-nav-link").forEach(link => {
+            link.addEventListener("click", () => {
+                mobileMenu.classList.add("hidden");
+                menuIcon.classList.remove("fa-xmark");
+                menuIcon.classList.add("fa-bars");
+            });
+        });
+
+        // 3. Active Navigation Highlight on Scroll & Reveal Animations
+        const sections = document.querySelectorAll("section");
+        const navLinks = document.querySelectorAll(".nav-link");
+        const revealElements = document.querySelectorAll(".reveal");
+
+        function handleScroll() {
+            let currentSection = "";
+            sections.forEach(section => {
+                const sectionTop = section.offsetTop - 130;
+                if (window.scrollY >= sectionTop) {
+                    currentSection = section.getAttribute("id");
+                }
+            });
+
+            navLinks.forEach(link => {
+                link.classList.remove("text-white", "bg-primary/10", "border", "border-primary/20");
+                link.classList.add("text-textMuted");
+                if (link.getAttribute("href") === `#${currentSection}`) {
+                    link.classList.remove("text-textMuted");
+                    link.classList.add("text-white", "bg-primary/10", "border", "border-primary/20");
+                }
+            });
+
+            // Trigger reveal animations
+            const windowHeight = window.innerHeight;
+            revealElements.forEach(el => {
+                const elementTop = el.getBoundingClientRect().top;
+                if (elementTop < windowHeight - 80) {
+                    el.classList.add("active");
+                }
+            });
+        }
+
+        window.addEventListener("scroll", handleScroll);
+
+        // 4. Project Category Filter
+        function filterProjects(category, btn) {
+            // Update button active styles
+            document.querySelectorAll(".filter-btn").forEach(b => {
+                b.classList.remove("bg-gradient-brand", "text-white", "shadow-md");
+                b.classList.add("bg-card", "text-textMuted", "border", "border-slate-800");
+            });
+            btn.classList.remove("bg-card", "text-textMuted", "border", "border-slate-800");
+            btn.classList.add("bg-gradient-brand", "text-white", "shadow-md");
+
+            // Filter cards
+            const cards = document.querySelectorAll(".project-card");
+            cards.forEach(card => {
+                const categories = card.getAttribute("data-category");
+                if (category === "all" || categories.includes(category)) {
+                    card.style.display = "flex";
+                } else {
+                    card.style.display = "none";
+                }
+            });
+        }
+
+        // 5. CV Modal & File Generator
+        function openCVModal() {
+            const modal = document.getElementById("cv-modal");
+            modal.classList.remove("hidden");
+            modal.classList.add("flex");
+        }
+
+        function closeCVModal() {
+            const modal = document.getElementById("cv-modal");
+            modal.classList.add("hidden");
+            modal.classList.remove("flex");
+        }
+
+        function downloadCVFile() {
+            const cvContent = `========================================
+CURRICULUM VITAE - FAHRI IMAN
+========================================
+Role: Junior Web Developer
+Email: fahri.iman.dev@gmail.com
+Location: Indonesia
+
+ABOUT ME:
+Pelajar yang bersemangat dalam dunia pemrograman dan Web Development.
+Berpengalaman membangun website responsif menggunakan HTML5, CSS3,
+JavaScript, Vue.js, dan Tailwind CSS.
+
+SKILLS:
+- Frontend: HTML5, CSS3, JavaScript, Vue.js, Tailwind CSS
+- Tools: Visual Studio Code, Git, GitHub, Figma, Canva
+- Design: UI Design, UX Design, Responsive Design, Wireframing, Prototyping
+
+PROJECTS:
+1. Personal Portfolio Website (HTML5, Tailwind CSS, JavaScript)
+2. Es Mocha Website (HTML5, CSS3, JavaScript, Vue.js)
+3. DevTask Productivity App (Vue.js, Tailwind CSS, JavaScript)
+========================================`;
+
+            const blob = new Blob([cvContent], { type: "text/plain;charset=utf-8" });
+            const url = URL.createObjectURL(blob);
+            const a = document.createElement("a");
+            a.href = url;
+            a.download = "CV_Fahri_Iman_Junior_Web_Developer.txt";
+            document.body.appendChild(a);
+            a.click();
+            document.body.removeChild(a);
+            URL.revokeObjectURL(url);
+
+            closeCVModal();
+            showToast("CV Fahri Iman berhasil diunduh!");
+        }
+
+        // 6. Project Preview Modal
+        function openProjectModal(title, desc, tech, repoUrl) {
+            document.getElementById("modal-project-title").textContent = title;
+            document.getElementById("modal-project-desc").textContent = desc;
+            document.getElementById("modal-project-tech").textContent = tech;
+            document.getElementById("modal-project-repo").href = repoUrl;
+
+            const modal = document.getElementById("project-modal");
+            modal.classList.remove("hidden");
+            modal.classList.add("flex");
+        }
+
+        function closeProjectModal() {
+            const modal = document.getElementById("project-modal");
+            modal.classList.add("hidden");
+            modal.classList.remove("flex");
+        }
+
+        // 7. Contact Form Submission & Clipboard Copy
+        function handleContactSubmit(e) {
+            e.preventDefault();
+            const name = document.getElementById("name").value.trim();
+            showToast(`Terima kasih ${name}! Pesan Anda telah terkirim.`);
+            document.getElementById("contact-form").reset();
+        }
+
+        function copyEmail() {
+            const tempInput = document.createElement("input");
+            tempInput.value = "fahri.iman.dev@gmail.com";
+            document.body.appendChild(tempInput);
+            tempInput.select();
+            document.execCommand("copy");
+            document.body.removeChild(tempInput);
+            showToast("Email disalin ke clipboard!");
+        }
+
+        function showToast(message) {
+            const toast = document.getElementById("toast");
+            document.getElementById("toast-message").textContent = message;
+            toast.classList.remove("translate-y-24", "opacity-0");
+            toast.classList.add("translate-y-0", "opacity-100");
+
+            setTimeout(() => {
+                toast.classList.add("translate-y-24", "opacity-0");
+                toast.classList.remove("translate-y-0", "opacity-100");
+            }, 3200);
+        }
+
+        // Initialize on Window Load
+        window.onload = function() {
+            setTimeout(typeEffect, 800);
+            handleScroll();
+        };
+    </script>
+</body>
+</html>
